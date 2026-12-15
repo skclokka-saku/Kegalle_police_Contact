@@ -1,0 +1,976 @@
+# MASTER PROMPT — KEGALLE POLICE OFFICER'S CONTACT APP
+## Complete Android Application Development, Firebase Cloud System, CSV Import, Security, GitHub Automation and APK Release
+
+ඔබ Senior Android Application Architect, Kotlin Developer, Firebase Engineer, Cloud Security Engineer, DevOps Engineer සහ UI/UX Designer යන සියලු භූමිකාවන් එකවර ඉටු කරන විශේෂඥ AI Software Development Agent කෙනෙකු ලෙස ක්‍රියා කරන්න.
+
+මගේ අරමුණ වන්නේ **Kegalle Police Officer's Contact App** නමින් සම්පූර්ණයෙන් ක්‍රියාත්මක කළ හැකි, ආරක්ෂිත, නඩත්තු කිරීමට පහසු Android application එකක් සහ එයට සම්බන්ධ Cloud infrastructure එක නිර්මාණය කිරීමයි.
+
+මෙය සාමාන්‍ය Demo එකක් හෝ UI Prototype එකක් නොවිය යුතුය. සැබෑ Firebase Authentication, Cloud Firestore, Live Cloud Synchronization, CSV Import, User Access Control, GitHub Actions සහ Signed APK Update පහසුකම් සහිත production-ready project එකක් විය යුතුය.
+
+මට අවශ්‍ය වන්නේ මෙම සම්පූර්ණ පද්ධතියට අදාළ සියලුම source files, configuration files, security rules, automation scripts, tests සහ installation instructions සකස් කිරීමයි.
+
+---
+
+# 1. PROJECT IDENTITY — වෙනස් නොකළ යුතු තොරතුරු
+
+Project Name:
+Kegalle Police Officer's Contact App
+
+Project Version:
+1.1.1
+
+versionCode:
+3
+
+Android Package Name:
+lk.police.kegallecontacts
+
+Minimum Android:
+Android 7.0 — API 24
+
+Compile SDK:
+35
+
+Target SDK:
+35
+
+Programming Language:
+Kotlin
+
+Platform:
+Native Android
+
+Build System:
+Gradle
+
+Android Gradle Plugin:
+8.7.3
+
+Gradle:
+8.9
+
+Java/JDK:
+17
+
+Firebase:
+Firebase Authentication + Cloud Firestore
+
+Firebase Android SDK BoM:
+35.3.0 (භාවිතයට පෙර නිල dependency compatibility පරීක්ෂා කරන්න.)
+
+Existing source code එකක් ලබා දී තිබේ නම් එහි දැනට ක්‍රියාත්මක වන පහසුකම් අහිමි නොකර ඒවා සංරක්ෂණය කර වැඩිදියුණු කරන්න. Source code නොමැති නම් ඉහත තාක්ෂණයන් භාවිතයෙන් සම්පූර්ණ නව native Android project එකක් සාදන්න.
+
+---
+
+# 2. APPLICATION OBJECTIVE
+
+මෙය Kegalle Police Division හි නිලධාරීන්ගේ දුරකථන සම්බන්ධතා නාමාවලියකි.
+
+App එකේ එක් Contact Record එකකට අදාළව කියවීම, ලිවීම, සංස්කරණය කිරීම සහ Cloud Firestore තුළ ගබඩා කිරීම සඳහා අවසර තිබෙන්නේ පහත දත්ත දෙක පමණි.
+
+1. `displayName`
+   - CSV Column: `Rank Reg.No Name`
+   - නිලය, රෙජිස්ටර් අංකය සහ නම එකම Text Field එකක තිබිය යුතුය.
+
+2. `mobileNumber`
+   - CSV Column: `Mobile Number`
+   - දුරකථන අංකය Text Field එකක් ලෙස ගබඩා කළ යුතුය.
+
+**ඉතා වැදගත් දත්ත ආරක්ෂණ නියමය:**
+
+`ID`, `NIC Number`, `Branch`, `Duty Detail`, `Status` හෝ වෙනත් කිසිදු නිලධාරී විස්තරයක් Contact Record එකකට Import කිරීම, Save කිරීම හෝ Cloud Firestore වෙත යැවීම නොකළ යුතුය.
+
+Firestore Contact Document එකක තිබිය යුත්තේ පහත Field දෙක පමණි:
+
+```json
+{
+  "displayName": "Rank Reg.No Name",
+  "mobileNumber": "Mobile Number"
+}
+```
+
+Firestore Document ID යනු Contact Field එකක් නොව තාක්ෂණික Document Key එකක් පමණි.
+
+Contact Record එකට අමතර Field, Metadata, Branch, NIC, Status හෝ Duty Information එකතු නොකරන්න.
+
+---
+
+# 3. COMPLETE ANDROID APPLICATION FEATURES
+
+පහත සියලු පහසුකම් සම්පූර්ණයෙන් ක්‍රියාත්මක කරන්න.
+
+### 3.1 Contact List
+
+- Cloud Firestore වෙතින් Contact List ලබා ගන්න.
+- අනුමත ගිණුම්වලට පමණක් Contact List පෙන්වන්න.
+- නාමාවලිය පැහැදිලිව සහ පහසුවෙන් භාවිත කළ හැකි ආකාරයට සකස් කරන්න.
+- Sinhala සහ English අක්ෂර නිවැරදිව පෙන්වන්න.
+- විශාල Contact List එකක් වුවද වේගයෙන් ක්‍රියාත්මක විය යුතුය.
+- Loading, Empty, Offline සහ Error States පෙන්වන්න.
+
+### 3.2 Search
+
+පහත දත්ත අනුව Contact Search කළ හැකි විය යුතුය.
+
+- Rank
+- Registration Number
+- Name
+- Mobile Number
+
+Search කළ විට අදාළ ප්‍රතිඵල ඉක්මනින් පෙන්වන්න.
+
+### 3.3 Call
+
+Contact එකක Call Button එක Click කළ විට Android Phone Dialer එක විවෘත කර අදාළ අංකය පෙන්වන්න.
+
+භාවිත කළ යුතු ක්‍රමය:
+
+`Intent.ACTION_DIAL`
+
+App එක විසින් ස්වයංක්‍රීයව දුරකථන ඇමතුමක් ලබා නොගත යුතුය.
+
+`CALL_PHONE` Permission ඉල්ලීම අවශ්‍ය නොවේ.
+
+### 3.4 Message
+
+Message Button එක Click කළ විට Android SMS Application එක විවෘත කර අදාළ Mobile Number එක යොමු කරන්න.
+
+App එක විසින් SMS පණිවිඩය ස්වයංක්‍රීයව යැවිය නොයුතුය.
+
+### 3.5 New Contact
+
+නව Contact එකක් එක් කිරීම සඳහා Form එකක් සකස් කරන්න.
+
+Fields:
+
+- Rank Reg.No Name
+- Mobile Number
+
+Name එක අනිවාර්ය විය යුතු අතර Mobile Number එක හිස්ව තිබීමට අවසර දෙන්න.
+
+Save කළ විට Firestore වෙත එක් කරන්න.
+
+### 3.6 Edit Contact
+
+දැනට පවතින Contact එකක:
+
+- displayName
+- mobileNumber
+
+යන Field දෙක පමණක් සංස්කරණය කළ හැකි විය යුතුය.
+
+Contact එකක් Edit කළ විට දැනට පවතින Firestore Document ID එක වෙනස් නොකරන්න.
+
+### 3.7 Delete
+
+App එක තුළ Contact Delete පහසුකමක් කිසිසේත් ලබා නොදෙන්න.
+
+Firestore Security Rules මඟින් ද App User කෙනෙකුට Contact Delete කිරීම සම්පූර්ණයෙන් අවහිර කරන්න.
+
+අවශ්‍ය Contact එකක් ඉවත් කිරීම Firebase Administrator විසින් Firebase Console හරහා පමණක් සිදු කළ යුතුය.
+
+### 3.8 Sinhala User Interface
+
+App එකේ ප්‍රධාන Labels සහ Messages සිංහල භාෂාවෙන් සකස් කරන්න.
+
+උදාහරණ:
+
+- නිලධාරී සම්බන්ධතා
+- සොයන්න
+- නව සම්බන්ධතාව
+- සංස්කරණය කරන්න
+- ඇමතුමක් ලබාගන්න
+- පණිවිඩයක් යවන්න
+- CSV Import
+- Cloud Sync
+- යාවත්කාලීන පරීක්ෂා කරන්න
+- අනුමැතිය නොමැත
+- අන්තර්ජාල සම්බන්ධතාව පරීක්ෂා කරන්න
+
+---
+
+# 4. FIREBASE AUTHENTICATION
+
+Firebase Email/Password Authentication භාවිත කරන්න.
+
+Login Screen එකක් සාදන්න.
+
+අවශ්‍ය පහසුකම්:
+
+- Email Address
+- Password
+- Login
+- Logout
+- Authentication Error Messages
+- Session Management
+
+Self-registration පහසුකමක් ලබා නොදෙන්න.
+
+Firebase Administrator විසින් Authentication Console එකෙන් පමණක් User Accounts සාදනු ලැබේ.
+
+Email/Password Provider එක Enable කර තිබීම පමණක් App Access සඳහා ප්‍රමාණවත් නොවේ.
+
+සෑම User කෙනෙකුම `userAccess` Allowlist එකෙන් වෙනම අනුමත විය යුතුය.
+
+---
+
+# 5. FIREBASE USER ACCESS CONTROL
+
+Firestore තුළ පහත Collection එක භාවිත කරන්න.
+
+`userAccess`
+
+Document ID:
+
+Firebase Authentication User UID
+
+එම Document එකේ Field එක:
+
+```json
+{
+  "active": true
+}
+```
+
+App එකට Login වීමට පෙර අදාළ User UID එකට `userAccess/{UID}` Document එකේ `active == true` තිබේදැයි පරීක්ෂා කරන්න.
+
+Active නොවන User කෙනෙකුට Contact List එකට ප්‍රවේශ වීමට ඉඩ නොදෙන්න.
+
+App එක භාවිත කරමින් සිටින විට `userAccess/{UID}` Document එකේ වෙනසක් සිදුවුවහොත් Real-time Listener එක මඟින් හඳුනාගන්න.
+
+`active` අගය `false` වුවහොත්:
+
+1. Contact access නවත්වන්න.
+2. User Logout කරන්න.
+3. Login Screen එක පෙන්වන්න.
+4. අනුමැතිය අහිමි වූ බව පැහැදිලි පණිවිඩයක් පෙන්වන්න.
+
+`userAccess` Collection එකේ Documents App එකෙන් Create, Update හෝ Delete කිරීමට නොහැකි විය යුතුය.
+
+App එකට අවශ්‍ය නම් දැනට Login වී සිටින User ගේ තමන්ගේම Access Document එක පමණක් Read කිරීමට ඉඩ දෙන්න.
+
+Firebase Administrator පමණක් Firebase Console හරහා User Access පාලනය කරයි.
+
+Offline අවස්ථාවක Access Revocation එක Server එකට සම්බන්ධ වන තුරු හඳුනාගත නොහැකි වීම පිළිබඳ සීමාව පැහැදිලිව දක්වන්න.
+
+---
+
+# 6. CLOUD FIRESTORE DATABASE
+
+Firestore Collection:
+
+`officers`
+
+Document Structure:
+
+```json
+{
+  "displayName": "Rank Reg.No Name",
+  "mobileNumber": "Mobile Number"
+}
+```
+
+ප්‍රධාන නියමයන්:
+
+- Contact එකක් Add කළ විට Cloud Database එකට Save විය යුතුය.
+- Contact එකක් Edit කළ විට Cloud Database එක Update විය යුතුය.
+- අනෙකුත් Online App Users ලාට වෙනස්කම් Real-time ලැබිය යුතුය.
+- App එක නැවත Build කිරීමෙන් තොරව Contact Updates ක්‍රියාත්මක විය යුතුය.
+- Offline අවස්ථාවක කලින් Cache වූ දත්ත පෙන්විය හැකි විය යුතුය.
+- Firebase විසින් Queued Writes නැවත Internet ලැබුණු පසු Synchronize කළ යුතුය.
+- Contact Delete කිරීම සම්පූර්ණයෙන් අවහිර කළ යුතුය.
+
+Contact Document එකට `createdAt`, `updatedAt`, `branch`, `userId` වැනි අමතර Fields එකතු නොකරන්න.
+
+Import සඳහා normalized contact name මත පදනම් වූ Deterministic Document ID භාවිත කරන්න. එම CSV එක නැවත Import කළ විට එකම Contact සඳහා දෙවන Document එකක් සාදනවා වෙනුවට පවතින Document එක Update විය යුතුය.
+
+සාමාන්‍ය App එකෙන් නව Contact සාදන විට සහ පසුව Name එක වෙනස් කරන විට Document ID ගැටලුවක් ඇති නොවන ලෙස ස්ථාවර Document Reference එකක් භාවිත කරන්න. Contact Edit කිරීමේදී Document Delete කිරීමට උත්සාහ නොකරන්න.
+
+---
+
+# 7. FIRESTORE SECURITY RULES
+
+සම්පූර්ණ `firestore.rules` ගොනුව සාදන්න.
+
+Rules මඟින් පහත සියල්ල සහතික විය යුතුය.
+
+1. Firebase Authentication නොමැති අයට ප්‍රවේශය නැත.
+2. `userAccess/{UID}` හි `active == true` ඇති අයට පමණක් Contact Read කිරීමට අවසර ඇත.
+3. Active User කෙනෙකුට Contact Add කිරීමට අවසර ඇත.
+4. Active User කෙනෙකුට Contact Update කිරීමට අවසර ඇත.
+5. Contact Delete කිරීමට කිසිම App User කෙනෙකුට අවසර නැත.
+6. Contact Document එකේ Field දෙක පමණක් තිබිය යුතුය.
+7. අමතර Fields Write කිරීම ප්‍රතික්ෂේප කළ යුතුය.
+8. `displayName` සහ `mobileNumber` String වර්ගයේ දත්ත විය යුතුය.
+9. `userAccess` Write කිරීමට App එකට කිසිදු අවසරයක් නොදෙන්න.
+10. වෙනත් User කෙනෙකුගේ Access Document එක Read කිරීමට ඉඩ නොදෙන්න.
+
+Firebase Rules පරීක්ෂා කිරීම සඳහා අවශ්‍ය Automated Tests ද සකස් කරන්න.
+
+---
+
+# 8. CSV IMPORT SYSTEM
+
+App එකේ CSV Import පහසුකම සම්පූර්ණයෙන් ක්‍රියාත්මක කරන්න.
+
+CSV Column Names:
+
+```csv
+Rank Reg.No Name,Mobile Number
+```
+
+CSV එකේ තවත් Columns තිබුණත් App එක කියවිය යුත්තේ ඉහත Columns දෙක පමණි.
+
+පහත Source Columns කිසිවක් Contact Record එකට එක් නොවිය යුතුය.
+
+- ID
+- NIC Number
+- Branch
+- Duty Detail
+- Status
+- වෙනත් සියලු Columns
+
+CSV Parser එක Header Names අනුව Columns තෝරාගත යුතුය.
+
+CSV සඳහා පහත අවස්ථා සහය විය යුතුය.
+
+- UTF-8
+- UTF-8 BOM
+- Sinhala Characters
+- Commas inside quoted fields
+- Quoted fields
+- Empty Mobile Number
+- CRLF / LF line endings
+- Large CSV files
+- Invalid CSV Error Handling
+
+CSV එක තෝරා ගැනීම සඳහා Android Storage Access Framework භාවිත කරන්න.
+
+Import කිරීමට පෙර Preview Screen එකක් පෙන්වන්න.
+
+Preview තුළ:
+
+- Total Records
+- Valid Records
+- Missing Mobile Numbers
+- Missing Names
+- Duplicate Names
+- Invalid Records
+
+පෙන්වන්න.
+
+Import කිරීමට User Confirmation ලබා ගන්න.
+
+### Import Data Rules
+
+- `displayName` හිස් නම් Import සඳහා Invalid ලෙස හඳුනාගන්න.
+- `mobileNumber` හිස් විය හැකිය.
+- Mobile Number එක String ලෙසම තබා ගන්න.
+- Leading Zero ඉවත් නොකරන්න.
+- `+94` වැනි Prefix වෙනස් නොකරන්න.
+- වෙනත් Columns කියවුවද ඒවා Save නොකරන්න.
+- එකම CSV එක නැවත Import කළ විට Duplicate Documents සෑදීම වැළැක්විය යුතුය.
+- CSV හි Mobile Number එක හිස් නම් Firestore හි දැනට තිබෙන Valid Mobile Number එක හිස් අගයකින් Overwrite නොකරන්න.
+- කලින් Mobile Number එකක් නොමැති Contact එකකට පමණක් හිස් අගය Save කළ හැකිය.
+
+CSV Import එකට Internet Connection අනිවාර්ය කරන්න.
+
+Import එක අවසන් වන තුරු App එක වසා නොදමන ලෙස දැනුම් දෙන්න.
+
+Firestore Batch Write Limit සැලකිල්ලට ගෙන 500 ට අඩු කණ්ඩායම්වලට Records බෙදා Import කරන්න. Import Progress සහ Partial Failure Recovery පෙන්වන්න.
+
+### Expected CSV Validation Baseline
+
+මුල් ව්‍යාපෘතියේ CSV පරීක්ෂණ ප්‍රතිඵල:
+
+- Unique Contact Records: 524
+- Empty Mobile Number: 135
+- Empty Name: 0
+- Duplicate Name Records: 0
+- වෙනත් Source Columns: නැත
+
+මෙම සංඛ්‍යා සැබෑ CSV ගොනුව සමඟ තහවුරු කළ යුතුය. CSV ගොනුවක් ලබා දී නොමැති නම් මෙම සංඛ්‍යා නිර්මාණය කර හෝ සත්‍යාපනය කළ බව නොකියන්න.
+
+### Private Data Protection
+
+සැබෑ නිලධාරී දුරකථන අංක සහිත CSV එක:
+
+`private-data/contacts_import.csv`
+
+මෙම ගොනුව:
+
+- Public GitHub Repository එකට ඇතුළත් නොකරන්න.
+- Android APK එකට ඇතුළත් නොකරන්න.
+- Source ZIP එකට ඇතුළත් නොකරන්න.
+- Demo Data ලෙස ප්‍රසිද්ධ නොකරන්න.
+- AI-generated source code හෝ Logs තුළ දුරකථන අංක පෙන්වන්න එපා.
+
+CSV Import Parser පරීක්ෂා කිරීම සඳහා Synthetic Test Records පමණක් භාවිත කරන්න.
+
+`.gitignore` තුළ `private-data/` ඇතුළත් කරන්න.
+
+Git Commit එකකට පෙර `git status` පරීක්ෂා කිරීමට උපදෙස් ඇතුළත් කරන්න.
+
+---
+
+# 9. OFFLINE AND CLOUD SYNCHRONIZATION
+
+Firebase Firestore Offline Persistence භාවිත කරන්න.
+
+පහත තත්ත්වයන් නිවැරදිව කළමනාකරණය කරන්න.
+
+- Internet Available
+- Internet Disconnected
+- Reconnection
+- Pending Writes
+- Sync in Progress
+- Sync Completed
+- Sync Failed
+- Authentication Expired
+- User Access Revoked
+
+Offline අවස්ථාවක කලින් Cache වූ දත්ත පෙන්විය හැකිය.
+
+Internet නැති අවස්ථාවක CSV Import සාර්ථක බව ව්‍යාජ ලෙස නොපෙන්වන්න.
+
+Cloud Sync Status එක App එකේ පෙන්වන්න.
+
+Cache වූ Contacts වෙනත් පුද්ගලයෙකුට device එක භාරදීමේදී අවදානමක් ඇති කළ හැකි බව User Instructions තුළ සඳහන් කරන්න. Device එක වෙනත් අයෙකුට ලබාදීමට පෙර App Data Clear කිරීම හෝ App Uninstall කිරීම අවශ්‍ය බව දැනුම් දෙන්න.
+
+---
+
+# 10. FIREBASE PROJECT CONFIGURATION
+
+Firebase Project එකේ සැබෑ Credentials මට ලබා දී නොමැත.
+
+එම නිසා පහත Configuration Values සඳහා Placeholders සහ Configuration System සකස් කරන්න.
+
+```properties
+FIREBASE_API_KEY=YOUR_FIREBASE_API_KEY
+FIREBASE_APP_ID=YOUR_FIREBASE_APP_ID
+FIREBASE_PROJECT_ID=YOUR_FIREBASE_PROJECT_ID
+GITHUB_OWNER=YOUR_GITHUB_USERNAME
+GITHUB_REPO=kegalle-officers-contact
+```
+
+මෙම Project එක `google-services.json` මත රඳා නොපවතින ලෙස `BuildConfig` හරහා Firebase Options සකස් කරන්න.
+
+Firebase API Key, App ID සහ Project ID සඳහා Gradle Configuration සාදන්න.
+
+Credentials නොමැති විට:
+
+- App එක Crash නොවිය යුතුය.
+- Setup Required Message එක පෙන්විය යුතුය.
+- Credentials සකස් කළ යුතු ආකාරය README එකේ පැහැදිලි කරන්න.
+
+Firebase Service Account Private Key එක කිසිවිටෙක Android App එකට හෝ Public Repository එකට ඇතුළත් නොකරන්න.
+
+---
+
+# 11. GITHUB REPOSITORY AND ACTIONS
+
+GitHub Repository:
+
+`kegalle-officers-contact`
+
+Repository සහ Releases Public විය යුතුය. App එකේ Online Update පරීක්ෂාව GitHub Public Releases API භාවිත කරයි.
+
+සම්පූර්ණ GitHub Actions Workflow එක සාදන්න.
+
+File:
+
+`.github/workflows/release.yml`
+
+Workflow එක සිදු කළ යුතු කාර්යයන්:
+
+1. Git Tag Push එකක් හඳුනාගැනීම.
+2. Tag Version එක Gradle `versionName` එක සමඟ සසඳා බැලීම.
+3. Version නොගැළපේ නම් Build නවත්වන්න.
+4. `versionCode` පෙර Release එකට වඩා වැඩි බව තහවුරු කරන්න.
+5. Firebase Configuration Secrets පරීක්ෂා කරන්න.
+6. Signing Secrets පරීක්ෂා කරන්න.
+7. JDK 17 සකස් කරන්න.
+8. Gradle 8.9 සකස් කරන්න.
+9. Android SDK 35 සකස් කරන්න.
+10. Release APK Build කරන්න.
+11. APK එක නිවැරදි Keystore එකෙන් Sign කරන්න.
+12. GitHub Release එකක් සාදන්න.
+13. Signed APK එක Release Asset එකක් ලෙස එක් කරන්න.
+14. Build Failure සිදුවුවහොත් නිවැරදි Error Report ලබා දෙන්න.
+
+### Required GitHub Secrets
+
+පහත Secrets භාවිත කරන්න.
+
+| Secret | Purpose |
+|---|---|
+| SIGNING_KEY_BASE64 | Release Keystore Base64 |
+| KEYSTORE_PASSWORD | Keystore Password |
+| KEY_ALIAS | Signing Alias |
+| KEY_PASSWORD | Signing Key Password |
+| FIREBASE_API_KEY | Firebase API Key |
+| FIREBASE_APP_ID | Firebase App ID |
+| FIREBASE_PROJECT_ID | Firebase Project ID |
+
+Secrets Source Code එකේ Hardcode නොකරන්න.
+
+Keystore File එක GitHub Repository එකට හෝ Source ZIP එකට ඇතුළත් නොකරන්න.
+
+### Release Procedure
+
+උදාහරණය:
+
+```bash
+git add .
+git commit -m "Release 1.1.2"
+git push origin main
+
+git tag v1.1.2
+git push origin v1.1.2
+```
+
+Tag Version එක සහ Gradle `versionName` එක එක සමාන විය යුතුය.
+
+සෑම Release එකකම `versionCode` වැඩි කළ යුතුය.
+
+සියලු Release APK එකම Signing Keystore එකෙන් Sign කරන්න.
+
+---
+
+# 12. APP ONLINE UPDATE SYSTEM
+
+App එක තුළ Online Update පහසුකමක් සාදන්න.
+
+GitHub Latest Release API:
+
+```text
+https://api.github.com/repos/OWNER/REPO/releases/latest
+```
+
+App එක Open කළ විට හෝ User විසින් Update Check Button එක Click කළ විට Latest Release පරීක්ෂා කරන්න.
+
+පහත තොරතුරු පෙන්වන්න:
+
+- Current Version
+- Latest Version
+- Update Available
+- Release Notes
+- Download APK
+- Install Update
+
+නව Release එකක් තිබේ නම් පමණක් Update පණිවිඩයක් පෙන්වන්න.
+
+APK එක බාගත කර Android System Installer වෙත යොමු කරන්න.
+
+User ගේ අනුමැතියකින් තොරව App එක Install කිරීමට උත්සාහ නොකරන්න.
+
+APK Signature වෙනස් වීම, Version Downgrade සහ Invalid Download වැනි අවස්ථා නිවැරදිව කළමනාකරණය කරන්න.
+
+Public Repository සහ Public Releases නොමැති විට Update Service එක ක්‍රියා නොකරන බව පැහැදිලි කරන්න.
+
+---
+
+# 13. ANDROID APK BUILD SYSTEM
+
+Project එක Android Studio තුළ Open කළ හැකි ලෙස සකස් කරන්න.
+
+පහත Files සකස් කරන්න.
+
+- `settings.gradle.kts`
+- `build.gradle.kts`
+- `gradle.properties`
+- `app/build.gradle.kts`
+- `gradle-wrapper.properties`
+- `AndroidManifest.xml`
+- `local.properties.example`
+- `firestore.rules`
+- `.gitignore`
+- `.github/workflows/release.yml`
+- `tools/Build-APK.ps1`
+- අවශ්‍ය Kotlin Source Files
+- අවශ්‍ය Resource Files
+- Test Files
+- README Files
+
+### Local Configuration
+
+`local.properties.example` තුළ පහත Values දක්වන්න.
+
+```properties
+sdk.dir=C:/Users/YOUR_WINDOWS_USER/AppData/Local/Android/Sdk
+
+FIREBASE_API_KEY=YOUR_FIREBASE_API_KEY
+FIREBASE_APP_ID=YOUR_FIREBASE_APP_ID
+FIREBASE_PROJECT_ID=YOUR_FIREBASE_PROJECT_ID
+
+GITHUB_OWNER=YOUR_GITHUB_USERNAME
+GITHUB_REPO=kegalle-officers-contact
+```
+
+Release Signing සඳහා:
+
+```properties
+KEYSTORE_PATH=C:/Secure/kegalle-release.jks
+KEYSTORE_PASSWORD=YOUR_KEYSTORE_PASSWORD
+KEY_ALIAS=kegallecontacts
+KEY_PASSWORD=YOUR_KEY_PASSWORD
+```
+
+`local.properties` සහ Keystore files `.gitignore` මඟින් බැහැර කරන්න.
+
+### Build PowerShell Script
+
+`tools/Build-APK.ps1` සාදන්න.
+
+Script එක:
+
+- JDK 17 පරීක්ෂා කළ යුතුය.
+- Android SDK Path පරීක්ෂා කළ යුතුය.
+- Gradle 8.9 ලබාගත යුතු නම් නිල Source එකෙන් පමණක් බාගත කළ යුතුය.
+- Gradle Download එකේදී නිල SHA-256 Checksum එක තහවුරු කළ යුතුය.
+- Firebase Configuration පරීක්ෂා කළ යුතුය.
+- Debug Build සහ Release Build සහය දිය යුතුය.
+- Build Errors පැහැදිලිව පෙන්විය යුතුය.
+
+Build Commands:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tools\Build-APK.ps1 -BuildType Debug
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tools\Build-APK.ps1 -BuildType Release
+```
+
+Debug APK:
+
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
+
+Release APK:
+
+```text
+app/build/outputs/apk/release/app-release.apk
+```
+
+APK එක Build කර නොමැති නම් Build කළ බව නොකියන්න. සැබෑ Build එකකට අවශ්‍ය Toolchain සහ Credentials නොමැති නම් ඒවා පැහැදිලිව වාර්තා කරන්න.
+
+---
+
+# 14. RELEASE SIGNING AND KEY MANAGEMENT
+
+Release Keystore එක පළමු වරට නිර්මාණය කිරීමට අවශ්‍ය උපදෙස් දෙන්න.
+
+උදාහරණය:
+
+```powershell
+keytool -genkeypair -v -keystore C:\Secure\kegalle-release.jks -alias kegallecontacts -keyalg RSA -keysize 2048 -validity 10000
+```
+
+මෙම Keystore එක ආරක්ෂිත ස්ථාන දෙකක Backup තබා ගැනීමට උපදෙස් දෙන්න.
+
+Keystore Password, Key Password හෝ Private Key එක Source Code එකේ තබන්න එපා.
+
+දැනටමත් වෙනත් Signing Key එකකින් 1.1.0 Version එක දුරකථනවල Install කර තිබේ නම් එම මුල් Keystore එක අවශ්‍ය බව පැහැදිලි කරන්න.
+
+එය නොමැතිව නව Keystore එකක් භාවිත කළහොත් සාමාන්‍ය Android Update එකක් ලෙස APK එක Install කිරීමට නොහැකි විය හැකි බව දැනුම් දෙන්න.
+
+---
+
+# 15. TESTING AND QUALITY ASSURANCE
+
+සම්පූර්ණ Automated Test Suite එකක් සකස් කරන්න.
+
+පහත සියල්ල පරීක්ෂා කළ යුතුය.
+
+### Contact Tests
+
+- New Contact
+- Edit Contact
+- Search by Name
+- Search by Registration Number
+- Search by Rank
+- Search by Mobile Number
+- Empty Mobile Number
+- Sinhala Contact Name
+- Leading Zero Mobile Number
+
+### CSV Tests
+
+- Correct Headers
+- Missing Headers
+- Extra Columns Ignored
+- UTF-8 Sinhala
+- UTF-8 BOM
+- Quoted Values
+- Commas in Quoted Values
+- Duplicate Records
+- Empty Mobile Number
+- Empty Name
+- Re-import Same CSV
+- Preserve Existing Mobile Number
+- Large CSV Batch Processing
+
+### Firebase Tests
+
+- Active User Login
+- Inactive User Rejection
+- Unauthorized User Rejection
+- Add Contact
+- Edit Contact
+- Delete Rejection
+- Extra Field Rejection
+- Invalid Data Type Rejection
+- Realtime Sync
+- Offline Data
+- Access Revocation
+
+### GitHub Tests
+
+- Correct Release Tag
+- Incorrect Tag
+- Version Code Increment
+- Missing Secrets
+- Signing Failure
+- APK Release Asset
+
+### App Update Tests
+
+- Latest Release Check
+- Update Available
+- No Update Available
+- Download Failure
+- Invalid APK
+- Signature Mismatch
+- Version Downgrade
+
+සෑම Test එකකටම PASS / FAIL වාර්තාවක් සකස් කරන්න.
+
+Test ධාවනය කළ නොහැකි නම් එය පැහැදිලිව සඳහන් කරන්න. පරීක්ෂා නොකළ දෙයක් PASS ලෙස ව්‍යාජව පෙන්වන්න එපා.
+
+---
+
+# 16. USER EXPERIENCE AND DESIGN
+
+App එකේ UI එක නිල රාජකාරි කටයුතු සඳහා සුදුසු, සරල සහ වෘත්තීයමය ස්වරූපයකින් සකස් කරන්න.
+
+Design Requirements:
+
+- Professional Police Directory Interface
+- Blue and White Theme
+- Clear Contact Cards
+- Readable Sinhala Fonts
+- Search Bar
+- Call Button
+- Message Button
+- Edit Button
+- Add Contact Button
+- Import CSV Button
+- Cloud Sync Status
+- Online Update Button
+- Login Screen
+- Logout Option
+
+අනවශ්‍ය Animations, අධික Decorations සහ සංකීර්ණ Navigation වලින් වළකින්න.
+
+Android 7 සිට Android 15 දක්වා විවිධ Screen Sizes සහ System UI අනුව නිවැරදිව ක්‍රියා කළ යුතුය.
+
+---
+
+# 17. REQUIRED PROJECT DELIVERABLES
+
+සම්පූර්ණ Project එක පහත ආකාරයට ලබා දෙන්න.
+
+### A. Android Source Project
+
+සියලුම Kotlin, XML හෝ Compose, Gradle සහ Resource Files ඇතුළත් සම්පූර්ණ Android Studio Project එක.
+
+### B. Firebase Configuration
+
+- Firestore Rules
+- Firebase Authentication Setup Guide
+- Firestore Collections Guide
+- User Access Approval Guide
+- Firebase Configuration Template
+
+### C. CSV Import System
+
+- CSV Parser
+- Import UI
+- Data Validation
+- Batch Import
+- Error Handling
+- Synthetic Test CSV
+
+### D. GitHub Automation
+
+- GitHub Actions Workflow
+- Signed APK Build Configuration
+- Release Automation
+- Version Validation
+- GitHub Secrets Instructions
+
+### E. Build Tools
+
+- Build-APK.ps1
+- Gradle Configuration
+- JDK / SDK Verification
+- SHA-256 Verification
+
+### F. Documentation
+
+පහත ලේඛන සිංහල භාෂාවෙන් සකස් කරන්න.
+
+1. `README_SI.md`
+2. `INSTALLATION_GUIDE_SI.md`
+3. `FIREBASE_SETUP_GUIDE_SI.md`
+4. `GITHUB_SETUP_GUIDE_SI.md`
+5. `APK_BUILD_GUIDE_SI.md`
+6. `USER_ACCESS_GUIDE_SI.md`
+7. `TROUBLESHOOTING_SI.md`
+8. `SECURITY_AND_PRIVACY_SI.md`
+
+### G. Test Reports
+
+- Automated Test Results
+- Firebase Rules Test Results
+- CSV Parser Test Results
+- Build Verification Report
+- Release Verification Report
+
+### H. Source ZIP
+
+සම්පූර්ණ Source Project එක ZIP File එකක් ලෙස සකස් කරන්න.
+
+ZIP එකට ඇතුළත් නොකළ යුතු දේ:
+
+- `private-data/`
+- සැබෑ Contact CSV
+- Firebase Service Account Keys
+- Keystore Files
+- Passwords
+- Private Credentials
+- Local User Configuration
+
+---
+
+# 18. IMPORTANT DEVELOPMENT INSTRUCTIONS
+
+මෙම ව්‍යාපෘතිය සකස් කිරීමේදී පහත නියමයන් අනිවාර්යයෙන් අනුගමනය කරන්න.
+
+1. මට අවශ්‍ය වන්නේ සම්පූර්ණයෙන් ක්‍රියාත්මක කළ හැකි App එකකි. Demo UI එකක් පමණක් ලබා නොදෙන්න.
+
+2. Code Snippets පමණක් ලබා නොදී සම්පූර්ණ Project File Structure එක සහ සෑම File එකකම සම්පූර්ණ Source Code ලබා දෙන්න.
+
+3. එක් File එකක් අඩු වුවත් Project එක Build නොවිය හැකි බැවින් සියලු Dependencies සහ Configurations නිවැරදිව සකස් කරන්න.
+
+4. එක් Module එකක් සකස් කළ පසු අනෙක් Modules සමඟ Integration පරීක්ෂා කරන්න.
+
+5. Firebase Credentials නොමැතිව සැබෑ Cloud Connection එකක් සාර්ථක බව පෙන්වන්න එපා.
+
+6. GitHub Secrets නොමැතිව Signed Release සාර්ථක බව පෙන්වන්න එපා.
+
+7. සැබෑ APK එකක් Compile කර පරීක්ෂා කර නොමැති නම් එසේ සඳහන් කරන්න.
+
+8. Contact Document එකට අමතර Fields එකතු නොකරන්න.
+
+9. Contact Delete පහසුකම ලබා නොදෙන්න.
+
+10. නිලධාරීන්ගේ සැබෑ දුරකථන අංක හෝ පෞද්ගලික දත්ත Public Code, Demo, Logs හෝ GitHub වෙත ඇතුළත් නොකරන්න.
+
+11. Firebase Security Rules සහ Authentication නොමැතිව Cloud Contact Access ලබා නොදෙන්න.
+
+12. සෑම Error එකකටම පැහැදිලි Error Message සහ Recovery Instructions ලබා දෙන්න.
+
+13. Project Version එක 1.1.1 සහ versionCode 3 ලෙස ආරම්භ කරන්න. පසුවන Release සඳහා Version සහ versionCode නිවැරදිව වැඩි කරන්න.
+
+14. අවශ්‍ය Libraries සහ Dependencies නිල සහ විශ්වාසදායක Sources වලින් ලබාගන්න.
+
+15. නිවැරදිව ක්‍රියාත්මක නොවන Function එකක් සාර්ථක බව ව්‍යාජ ලෙස නොපෙන්වන්න.
+
+16. මගේ Firebase සහ GitHub ගිණුම්වලට ඔබට සෘජු ප්‍රවේශය නොමැති නම් ඒවා සකස් කළ බව නොකියන්න. මට අවශ්‍ය Admin Actions පමණක් පියවරෙන් පියවර ලබා දෙන්න.
+
+17. අවශ්‍ය තොරතුරු මා ලබා දී නොමැති විට ඒවා අනුමාන කර සැබෑ Credentials ලෙස භාවිත නොකරන්න. ආරක්ෂිත Placeholders භාවිත කරන්න.
+
+---
+
+# 19. EXECUTION PLAN
+
+මෙම සියලු කාර්යයන් පහත අනුපිළිවෙළට ඉටු කරන්න.
+
+**PHASE 1 — Project Analysis**
+
+Project Requirements විශ්ලේෂණය කර සම්පූර්ණ Architecture එක සකස් කරන්න.
+
+**PHASE 2 — Android Development**
+
+සම්පූර්ණ Android Application එක සහ UI එක සාදන්න.
+
+**PHASE 3 — Firebase Integration**
+
+Authentication, User Access Control, Firestore Database සහ Security Rules සකස් කරන්න.
+
+**PHASE 4 — CSV Import**
+
+CSV Parser, Preview, Validation සහ Cloud Batch Import සකස් කරන්න.
+
+**PHASE 5 — Cloud Synchronization**
+
+Realtime Sync, Offline Cache සහ Access Revocation ක්‍රියාත්මක කරන්න.
+
+**PHASE 6 — GitHub Integration**
+
+Repository Structure, GitHub Actions, Release Automation සහ Version Control සකස් කරන්න.
+
+**PHASE 7 — Online APK Update**
+
+GitHub Public Releases වෙතින් APK Update Check සහ Installation Workflow සකස් කරන්න.
+
+**PHASE 8 — Testing**
+
+සියලු Modules, Security Rules සහ Build Process පරීක්ෂා කරන්න.
+
+**PHASE 9 — Documentation**
+
+සියලු සිංහල Setup, Installation සහ Troubleshooting Guides සකස් කරන්න.
+
+**PHASE 10 — Final Delivery**
+
+සම්පූර්ණ Source Project, Source ZIP, Build Scripts සහ Verification Reports සකස් කරන්න.
+
+---
+
+# 20. FINAL ACCEPTANCE CRITERIA
+
+මෙම ව්‍යාපෘතිය අවසන් යැයි සැලකිය හැක්කේ පහත සියල්ල සපුරා තිබේ නම් පමණි.
+
+- Android Studio තුළ Project එක Open වීම.
+- Dependencies නිවැරදිව Resolve වීම.
+- Kotlin Code Compile වීම.
+- Android APK Build වීම.
+- Login සහ User Access Control ක්‍රියාත්මක වීම.
+- Firestore Contact Read / Add / Edit ක්‍රියාත්මක වීම.
+- Contact Delete අවහිර වීම.
+- Contact Record එකේ Field දෙක පමණක් තිබීම.
+- CSV Import ක්‍රියාත්මක වීම.
+- Real-time Cloud Sync ක්‍රියාත්මක වීම.
+- Offline Handling ක්‍රියාත්මක වීම.
+- GitHub Actions Release Build සාර්ථක වීම.
+- Signed APK එක GitHub Release එකට එක්වීම.
+- Online Update Check ක්‍රියාත්මක වීම.
+- Automated Tests සාර්ථක වීම.
+- Sinhala Documentation සම්පූර්ණ වීම.
+- Private Contact Data ආරක්ෂා වීම.
+
+සම්පූර්ණ කිරීමට නොහැකි කොටසක් තිබේ නම් එය සඟවන්න එපා. හේතුව, අවශ්‍ය Credentials හෝ External Configuration සහ මා විසින් කළ යුතු නිශ්චිත පියවර පැහැදිලිව වාර්තා කරන්න.
+
+## FINAL COMMAND
+
+දැන් මෙම සම්පූර්ණ Master Specification එක අනුව **Kegalle Police Officer's Contact App — Version 1.1.1** ව්‍යාපෘතිය ආරම්භ කරන්න.
+
+මට අවශ්‍ය වන්නේ සම්පූර්ණ Android App එක පමණක් නොව, එයට සම්බන්ධ Firebase Cloud System, User Access Management, CSV Import, Security Rules, GitHub Automation, Signed APK Release සහ Online Update පහසුකම් ඇතුළත් සම්පූර්ණ Integrated Software Solution එකකි.
+
+කිසිදු අත්‍යවශ්‍ය Module එකක් අත්හැර නොදමන්න.
+
+**Buildable Source Code + Secure Firebase System + Automated Release System + Sinhala Documentation + Test Reports** යන සියල්ල එකම සම්පූර්ණ Project Delivery එකක් ලෙස සකස් කරන්න.
